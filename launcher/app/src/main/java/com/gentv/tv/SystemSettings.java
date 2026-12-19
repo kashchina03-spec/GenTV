@@ -24,6 +24,12 @@ final class SystemSettings {
     private static final String TAG = "GenTV.SystemSettings";
     static final String USAGE_ACCESS = "android.settings.USAGE_ACCESS_SETTINGS";
     static final String NOTIFICATION_ACCESS = "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS";
+    // Custom build: the main Settings entry opens the Google TV / Android TV settings app first,
+    // instead of the TV maker's own settings app.
+    private static final String[] GOOGLE_TV_SETTINGS = {
+            "com.android.tv.settings/com.android.tv.settings.MainSettings",
+            "com.google.android.tvsettings/com.android.tv.settings.MainSettings"
+    };
     private static final Map<Context, SettingsFallback<Intent>> PENDING = new WeakHashMap<>();
     // Only the latest network launch on the affected firmware may claim a guarded Home return.
     private static WeakReference<Context> networkOwner = new WeakReference<>(null);
@@ -51,6 +57,7 @@ final class SystemSettings {
                         SystemClock.uptimeMillis()));
             }
         };
+        if (Settings.ACTION_SETTINGS.equals(action) && openGoogleTvSettings(context, tracked)) return;
         if (DeviceNativeRoutes.openSettings(context, action, tracked)
                 || tryLaunch(context, new Intent(action), tracked)) return;
         for (String value : context.getResources().getStringArray(R.array.settings_fallback_components)) {
@@ -61,6 +68,18 @@ final class SystemSettings {
                 && (DeviceNativeRoutes.openSettings(context, Settings.ACTION_SETTINGS, tracked)
                 || tryLaunch(context, new Intent(Settings.ACTION_SETTINGS), tracked))) return;
         Toast.makeText(context, R.string.not_available, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Opens the Google TV / Android TV settings app when this TV has it. */
+    private static boolean openGoogleTvSettings(Context context, Consumer<Intent> start) {
+        for (String value : GOOGLE_TV_SETTINGS) {
+            ComponentName component = ComponentName.unflattenFromString(value);
+            if (component != null
+                    && tryLaunch(context, new Intent(Settings.ACTION_SETTINGS).setComponent(component), start)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static boolean tryLaunch(Context context, Intent target, Consumer<Intent> start) {

@@ -1,0 +1,29 @@
+version: 2.1
+
+jobs:
+  build-apk:
+    docker:
+      - image: cimg/android:2024.01
+    resource_class: large
+    environment:
+      # GenTV's build uses the standard Android debug key when this is set.
+      GITHUB_ACTIONS: "true"
+    steps:
+      - checkout
+      - run:
+          name: Accept Android SDK licenses
+          command: yes | sdkmanager --licenses > /dev/null || true
+      - run:
+          name: Build debug APK
+          working_directory: launcher
+          command: |
+            chmod +x gradlew
+            ./gradlew --no-daemon assembleDebug
+      - store_artifacts:
+          path: launcher/app/build/outputs/apk/debug/app-debug.apk
+          destination: gentv-tv-custom.apk
+
+workflows:
+  build:
+    jobs:
+      - build-apk
