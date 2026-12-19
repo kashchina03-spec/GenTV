@@ -22,7 +22,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * About GenTV, in the Control Center's glass: the brand and the one line it stands for, the three
+ * About this launcher, in the Control Center's glass: the brand and the one line it stands for, the three
  * promises it keeps, and where to find it. Nothing on the sheet is focusable except its two actions.
  */
 final class AboutSheet {
@@ -94,7 +94,7 @@ final class AboutSheet {
         return dialog;
     }
 
-    /** App icon, the GenTV wordmark as Home draws it, the version, and the line it stands for. */
+    /** App icon, the wordmark as Home draws it, the version, and the line it stands for. */
     private View header() {
         LinearLayout header = new LinearLayout(activity);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -115,8 +115,8 @@ final class AboutSheet {
         brandRow.setGravity(Gravity.CENTER_VERTICAL);
         texts.addView(brandRow);
         TextView wordmark = new TextView(activity);
-        SpannableString brand = new SpannableString("GenTV");
-        brand.setSpan(new ForegroundColorSpan(BRAND_BLUE), 3, 5, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        SpannableString brand = new SpannableString("TV Launcher");
+        brand.setSpan(new ForegroundColorSpan(BRAND_BLUE), 0, 2, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         wordmark.setText(brand);
         wordmark.setTextColor(0xFFF5F5F7);
         wordmark.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
@@ -186,7 +186,7 @@ final class AboutSheet {
         return card;
     }
 
-    /** Where to find GenTV, with a code the viewer's phone can scan. */
+    /** Where to find the project, with a code the viewer's phone can scan. */
     private View footer() {
         LinearLayout footer = new LinearLayout(activity);
         footer.setGravity(Gravity.CENTER_VERTICAL);
