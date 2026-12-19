@@ -78,6 +78,14 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // The APK that gets installed on the TV: optimise it like a release build and don't mark it
+            // debuggable, which makes animations and scrolling much smoother on a slow TV CPU.
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
         release {
             // R8 strips and optimises the code (AndroidX included): smaller APK, faster start on a slow TV CPU.
             minifyEnabled true

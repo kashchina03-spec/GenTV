@@ -13,25 +13,25 @@
 
     <string name="cloud_settings">Software update</string>
     <string name="cloud_statistics">Share anonymous usage statistics</string>
-    <string name="cloud_statistics_hint">Optional: session count, foreground duration and GenTV version only. No device identifiers or app lists. Off by default.</string>
+    <string name="cloud_statistics_hint">Optional: session count, foreground duration and launcher version only. No device identifiers or app lists. Off by default.</string>
     <string name="cloud_failed">Service unavailable or verification failed. Please try again later.</string>
-    <string name="cloud_install_permission">Allow GenTV to install updates, then return and select Install.</string>
+    <string name="cloud_install_permission">Allow TV Launcher to install updates, then return and select Install.</string>
     <string name="cloud_install_confirm">Confirm installation in the Android installer.</string>
 
     <string name="cloud_current_version">Current %1$s</string>
     <string name="cloud_later">Later</string>
     <string name="update_skip_version">Don’t remind me about this version</string>
     <string name="cloud_upgrade_now">Upgrade now</string>
-    <string name="cloud_unconfigured">This build has no GenTV update service configured.</string>
+    <string name="cloud_unconfigured">This build has no update service configured.</string>
     <string name="cloud_required">This version requires an update to continue.</string>
     <string name="cloud_stats_on">Anonymous usage statistics · On</string>
     <string name="cloud_stats_off">Anonymous usage statistics · Off</string>
     <string name="hdmi_connected">HDMI connected</string>
     <string name="update_checking_title">Checking for updates</string>
-    <string name="update_checking_detail">Contacting the GenTV update service…</string>
+    <string name="update_checking_detail">Contacting the update service…</string>
     <string name="update_latest_title">You’re up to date</string>
-    <string name="update_latest_detail">GenTV %1$s is the latest version.</string>
-    <string name="update_available_title">GenTV %1$s is available</string>
+    <string name="update_latest_detail">TV Launcher %1$s is the latest version.</string>
+    <string name="update_available_title">TV Launcher %1$s is available</string>
     <string name="update_available_detail">The package is verified after it downloads; then confirm the install on your TV.</string>
     <string name="update_new_version">New %1$s</string>
     <string name="update_downloading_title">Downloading %1$s</string>
