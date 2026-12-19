@@ -82,6 +82,14 @@ final class SystemSettings {
         return false;
     }
 
+    private static boolean isGoogleTvSettings(String packageName) {
+        for (String value : GOOGLE_TV_SETTINGS) {
+            ComponentName component = ComponentName.unflattenFromString(value);
+            if (component != null && component.getPackageName().equals(packageName)) return true;
+        }
+        return false;
+    }
+
     static boolean tryLaunch(Context context, Intent target, Consumer<Intent> start) {
         return tryActivity(context, target, start, false);
     }
@@ -252,13 +260,34 @@ final class SystemSettings {
     /** The first usable vendor settings entry from settings_fallback_components, or null
      *  when none is. China-market firmware keeps pages the AOSP TV settings has no row for -
      *  Xiaomi's Account & Security, where the ADB switch lives - in the vendor's own settings app;
-     *  MainActivity's Settings menu offers it as "Native settings" while one is installed. */
+     *  MainActivity's Settings menu offers it as "Native settings" while one is installed.
+     *  Custom build: when none of the listed apps is installed, any other system settings app on
+     *  this TV (the maker's own, which usually holds Picture, Sound and Captions) counts too, so
+     *  "Native settings" shows on every TV that has one next to the Google TV settings. */
     static Intent vendorIntent(Context context) {
         for (String value : context.getResources().getStringArray(R.array.settings_fallback_components)) {
             ComponentName component = ComponentName.unflattenFromString(value);
             if (component == null) continue;
             Intent candidate = new Intent().setComponent(component);
             if (canOpen(context, candidate)) return candidate;
+        }
+        return anyOtherSettingsApp(context);
+    }
+
+    /** A system activity that answers the Settings action and is neither this launcher nor Google's settings app. */
+    private static Intent anyOtherSettingsApp(Context context) {
+        try {
+            List<ResolveInfo> handlers = context.getPackageManager().queryIntentActivities(
+                    new Intent(Settings.ACTION_SETTINGS), PackageManager.MATCH_DEFAULT_ONLY);
+            for (ResolveInfo handler : handlers) {
+                ActivityInfo info = handler.activityInfo;
+                if (info == null || context.getPackageName().equals(info.packageName)
+                        || isGoogleTvSettings(info.packageName) || !isSystemComponent(info)) continue;
+                Intent candidate = new Intent().setComponent(new ComponentName(info.packageName, info.name));
+                if (canOpen(context, candidate)) return candidate;
+            }
+        } catch (RuntimeException failure) {
+            Log.w(TAG, "Could not look for another settings app", failure);
         }
         return null;
     }
