@@ -6,9 +6,8 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * locale: the language the launcher shows itself in, instead of the TV's. A China-market Xiaomi offers Chinese and
- * English only, so a Vietnamese owner saw the launcher in Chinese although it is translated into Vietnamese.
- * Each activity wraps its base context here; an empty or malformed tag leaves the TV's language.
+ * locale: the language the launcher shows itself in. This build is English only: every activity wraps its
+ * base context here and always gets English, whatever the TV's language or the saved language tag is.
  */
 final class LauncherLocale {
     // Subtags after the language, so "sr-Latn" and "ar-EG-u-nu-latn" (Arabic with Western digits) pass too.
@@ -28,12 +27,9 @@ final class LauncherLocale {
                 ? new Locale(parts[0], parts[1]) : new Locale(parts[0]);
     }
 
-    /** base with the configured language, or base itself when locale is off. */
+    /** base forced to English. */
     static Context wrap(Context base) {
-        // Before the user is unlocked (Home at boot) the chosen locale is in storage that cannot be read yet.
-        if (!CompatApi.userUnlocked(CompatApi.service(base, android.os.UserManager.class))) return base;
-        Locale locale = parse(Config.load(base).locale);
-        if (locale == null) return base;
+        Locale locale = Locale.ENGLISH;
         // Formatters that take no Context (the clock's date, the lunar line) follow the default locale.
         Locale.setDefault(locale);
         Configuration c = new Configuration(base.getResources().getConfiguration());

@@ -6,7 +6,7 @@ jobs:
       - image: cimg/android:2024.01
     resource_class: large
     environment:
-      # GenTV's build uses the standard Android debug key when this is set.
+      # The build uses the standard Android debug key when this is set.
       GITHUB_ACTIONS: "true"
     steps:
       - checkout
@@ -21,7 +21,7 @@ jobs:
             ./gradlew --no-daemon assembleDebug
       - store_artifacts:
           path: launcher/app/build/outputs/apk/debug/app-debug.apk
-          destination: gentv-tv-custom.apk
+          destination: tv-launcher-debug.apk
 
 workflows:
   build:
